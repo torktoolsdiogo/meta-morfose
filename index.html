@@ -421,17 +421,493 @@ footer *{color:inherit}
 .wa-band p{color:#c7ced8}
 .wa-band .flash span{background:rgba(255,255,255,.08)!important;color:#eceff3!important;border:1px solid rgba(255,255,255,.18)!important}
 .wa-band .btn-primary{box-shadow:0 10px 26px rgba(252,210,25,.35)}
+
+/* =====================================================================
+   META-MORFOSE · ajustes de design (menos poluição visual)
+   ===================================================================== */
+section{padding:72px 0}
+.sec-head{align-items:flex-end;margin-bottom:28px}
+.sec-head h2{font-size:30px;letter-spacing:-.5px}
+.sec-head>p{color:var(--muted);font-size:14px;margin:0}
+.tag{font-size:11px;letter-spacing:1.6px;color:#5d6572!important;margin-bottom:8px}
+.welcome{background:none}
+
+/* linha do protótipo (aviso + simulador juntos) */
+.proto-top{background:#1b1e23;color:#9aa3ae;font-size:12px}
+.proto-top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:30px;flex-wrap:wrap}
+.proto-top details{position:relative;background:none!important;border:0!important;padding:0!important}
+.proto-top summary{cursor:pointer;list-style:none;color:#fcd219;font-weight:600;padding:6px 0}
+.proto-top summary::-webkit-details-marker{display:none}
+.proto-top summary::after{content:" ▾"}
+.proto-top details[open] label{position:absolute;right:0;top:100%;z-index:60;background:#fff;color:#20242b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 12px 30px rgba(0,0,0,.2);white-space:nowrap;display:flex;gap:8px;align-items:center}
+
+/* barra amarela com régua */
+.annbar{position:relative;background:#fcd219;color:#1d1f22;overflow:hidden}
+.annbar .wrap{display:flex;align-items:center;gap:22px;height:56px}
+.ann-fixo{display:flex;align-items:center;gap:10px;font-size:13px;padding-right:22px;border-right:1px solid rgba(0,0,0,.18);height:28px;white-space:nowrap}
+.ann-rot{flex:1;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
+.ann-msg{display:flex;align-items:center;gap:12px;animation:annIn .45s ease;min-width:0}
+.ann-msg small{display:block;font-size:11px;opacity:.75;line-height:1.1}
+.ann-msg b{font-family:'TorkHead',"Segoe UI",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.3px;white-space:nowrap}
+.ann-msg>small+b{display:block}
+.ann-msg{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:12px;align-items:center}
+.ann-msg small{grid-column:1}.ann-msg b{grid-column:1;grid-row:2}
+.ann-selo{grid-column:2;grid-row:1/3;background:#1d1f22;color:#fcd219;font-size:11px;font-weight:800;letter-spacing:1px;padding:5px 9px;border-radius:6px}
+.ann-num{font-size:11px;font-weight:600;opacity:.55;font-variant-numeric:tabular-nums}
+@keyframes annIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ann-link{font-size:13px;font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(0,0,0,.35)}
+.ann-next{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:transparent;font-size:20px;line-height:1;cursor:pointer;color:#1d1f22}
+.ann-next:hover{background:#1d1f22;color:#fcd219}
+.ann-regua{position:absolute;left:0;right:0;bottom:0;height:6px;opacity:.3;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#1d1f22 0 1px,transparent 1px 10px) bottom/100% 4px no-repeat,
+             repeating-linear-gradient(90deg,#1d1f22 0 1px,transparent 1px 50px) bottom/100% 6px no-repeat}
+
+/* topo (carrossel) mais limpo + foto de fundo opcional */
+.hero::before{background:radial-gradient(700px 500px at 80% 45%,rgba(252,210,25,.22),transparent 65%),linear-gradient(180deg,#e9ecf1 0%,#f4f6f9 100%)!important}
+.hero.com-foto::before{background:linear-gradient(90deg,rgba(242,244,247,.97) 0%,rgba(242,244,247,.9) 42%,rgba(242,244,247,.55) 100%),var(--hero-foto) center/cover no-repeat!important;filter:grayscale(1)}
+.s-text{font-size:17px}
+
+/* ofertas: tarja amarela, preço limpo */
+.tarja{display:flex;justify-content:space-between;align-items:center;background:#fcd219;color:#1d1f22;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:8px 14px}
+.tarja b{font-family:'TorkHead',sans-serif;font-weight:900;font-size:15px;letter-spacing:0}
+.of-card{border-radius:16px}
+.of-card:hover{transform:translateY(-3px)}
+.of-img img{padding:22px}
+.of-body{gap:6px}
+.of-body .cat{font-size:12px;color:var(--muted)}
+.of-body h3{font-size:14.5px;font-weight:600;min-height:58px}
+.of-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.of-price s{display:inline;order:2;font-size:13px}
+.of-price strong{display:inline;font-size:26px}
+.timer{background:#fff;border-color:var(--line)!important;padding:6px 14px}
+.timer b{font-size:20px}
+
+/* por dentro da Tork */
+.inst{background:#fff;border-block:1px solid var(--line)}
+.inst-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.inst-card{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 10px 28px rgba(20,30,50,.12)}
+.inst-card video{width:100%;height:100%;object-fit:cover;display:block}
+.inst-play{position:absolute;inset:0;border:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%);cursor:pointer;display:flex;align-items:flex-end;padding:16px}
+.inst-play span{width:52px;height:52px;border-radius:50%;background:#fcd219;color:#1d1f22;display:grid;place-items:center;font-size:18px;padding-left:3px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:.2s}
+.inst-play:hover span{transform:scale(1.08)}
+.inst-dur{position:absolute;right:14px;bottom:30px;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.inst-card.on .inst-play,.inst-card.on .inst-dur{display:none}
+
+/* categorias */
+.ver-todos{font-size:14px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:2px}
+.cat-row{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:56px}
+.catg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 12px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:12px;font:inherit;color:var(--txt);transition:.2s}
+.catg:hover{border-color:#fcd219;transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,30,50,.08)}
+.catg.on{border-color:#1d1f22}
+.cat-img{width:112px;height:112px;border-radius:50%;background:#fcd219;display:grid;place-items:center;overflow:hidden}
+.cat-img img{width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.cat-nome{font-size:13.5px;font-weight:600;text-align:center;line-height:1.25}
+.cat-nome i{font-style:normal;opacity:.5}
+.cat-img.cover img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.grid-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.grid-head h3{font-size:20px}
+select.sort{background:#fff}
+.mais{text-align:center;margin-top:28px}
+.mais .btn{background:#fff;padding:12px 26px}
+
+/* cards de produto (vitrine) */
+.card{border-radius:16px}
+.card:hover{border-color:#c9ced6;transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,30,50,.08)}
+.card .tarja{font-size:10.5px;padding:7px 14px;justify-content:center}
+.thumb{aspect-ratio:1/1;background:#fff!important}
+.thumb img{object-fit:contain;padding:18px}
+.card-body{padding:4px 16px 16px;gap:6px}
+.card-body .cat{font-size:11.5px}
+.card-body h3{font-size:14.5px;font-weight:600;line-height:1.35;min-height:58px;cursor:pointer;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.preco{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:6px 0 10px}
+.preco strong{font-family:'TorkHead',sans-serif;font-weight:900;font-size:24px;letter-spacing:-.3px}
+.comparar{background:none;border:0;padding:0;font:inherit;font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.card-body .btn{width:100%;padding:11px}
+
+@media (max-width:1000px){
+  .cat-row{grid-template-columns:repeat(3,1fr)}
+  .inst-grid{grid-template-columns:repeat(2,1fr)}
+  .ann-fixo,.ann-num{display:none}
+}
+@media (max-width:600px){
+  section{padding:52px 0}
+  .proto-top span{display:none}
+  .proto-top .wrap{justify-content:center}
+  .annbar .wrap{gap:12px}
+  .ann-link{display:none}
+  .ann-msg b{font-size:15px}
+  .cat-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scrollbar-width:none;margin-bottom:40px}
+  .cat-img{width:90px;height:90px}
+  .inst-grid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .inst-card{scroll-snap-align:start}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .card-body{padding:4px 10px 12px}
+  .preco{flex-direction:column;align-items:flex-start;gap:2px}
+  .preco strong{font-size:20px}
+  .card-body .btn{font-size:12px;padding:10px 6px;white-space:normal}
+  .card .tarja{font-size:9.5px;letter-spacing:.5px;padding:6px 8px;white-space:nowrap;overflow:hidden}
+}
+
+/* ===== ajustes 26/11 ===== */
+/* destaques em amarelo: só a cor, sem sublinhado */
+.welcome h1 em,.s-title em,.sec-title em,h2 em,.hero .s-title em{color:var(--accent)!important;background:none!important;padding:0!important}
+.s-title em::after{display:none!important}
+
+/* barra amarela: texto grande na mesma linha do "Aprenda, compare e resolva."; texto pequeno colado em cima */
+.annbar .wrap{align-items:center}
+.ann-rot{align-self:center}
+.ann-msg{position:relative;display:flex!important;align-items:center;gap:12px}
+.ann-msg small{position:absolute;left:0;bottom:100%;margin-bottom:1px;line-height:1;font-size:10.5px;white-space:nowrap}
+.ann-msg b{line-height:1.1}
+.ann-selo{padding:4px 8px;font-size:10.5px}
+
+/* topo com foto da expedição: fundo escuro, texto claro */
+.hero.com-foto{--txt:#fff;--muted:#c3cad3;background:#15171a!important}
+.hero.com-foto::before{background:linear-gradient(90deg,rgba(16,18,21,.47) 0%,rgba(16,18,21,.4) 42%,rgba(16,18,21,.2) 100%),var(--hero-foto) center/cover no-repeat!important;filter:none!important}
+.hero.com-foto .s-title,.hero.com-foto .s-title *{color:#fff}
+.hero.com-foto .s-title em{color:var(--accent)!important}
+.hero.com-foto p,.hero.com-foto .s-text{color:#d5dbe2}
+.hero.com-foto .s-kicker{color:var(--accent);background:rgba(252,210,25,.12);border-color:rgba(252,210,25,.4)}
+.hero.com-foto .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.hero.com-foto .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero.com-foto .hn,.hero.com-foto .hn span{color:#9aa3ae}
+.hero.com-foto .hn.on,.hero.com-foto .hn span b,.hero.com-foto .hn.on span b{color:#fff}
+.hero.com-foto .hn i{background:rgba(255,255,255,.22)}
+.hero.com-foto .arrows button{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}
+.hero.com-foto .arrows button:hover{background:var(--accent);color:#141414;border-color:var(--accent)}
+.hero.com-foto .s-photo{box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+
+/* ===== garantia estendida: faixa de cadastro + pop-up ===== */
+.garantia{display:grid;grid-template-columns:1fr 1.25fr;gap:32px;align-items:center;margin-top:28px;background:#1d1f22;color:#fff;border-radius:20px;padding:30px 32px;position:relative;overflow:hidden}
+.garantia::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent)}
+.g-selo{display:inline-block;background:var(--accent);color:#1d1f22;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:6px;margin-bottom:12px}
+.g-txt h3{font-family:'TorkHead',"Segoe UI",sans-serif;font-weight:800;font-size:24px;line-height:1.18;letter-spacing:-.4px;color:#fff}
+.g-txt h3 em{font-style:normal;color:var(--accent)}
+.g-txt p{color:#b7bec8;font-size:14px;margin-top:10px}
+.g-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g-form label{display:flex;flex-direction:column;gap:5px}
+.g-form label>span{font-size:12px;color:#b7bec8;font-weight:600}
+.g-form input:not([type=checkbox]){background:#2a2e34;border:1px solid #3a4049;border-radius:10px;color:#fff;font:inherit;font-size:14.5px;padding:11px 12px;outline:none;transition:.15s}
+.g-form input::placeholder{color:#7d8692}
+.g-form input:focus{border-color:var(--accent);background:#30353c}
+.g-form input.bad{border-color:#ff6b6b}
+.g-lgpd{grid-column:1/-1;flex-direction:row!important;align-items:flex-start;gap:9px!important;font-size:12px;color:#b7bec8;cursor:pointer}
+.g-lgpd input{margin-top:2px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0}
+.g-lgpd input.bad{outline:2px solid #ff6b6b}
+.g-lgpd span{font-weight:400!important}
+.g-form .btn{grid-column:1/-1;width:100%;padding:14px}
+.g-form .btn,.g-form .btn:hover{background:var(--accent)!important;color:#1d1f22!important}
+.g-form .btn:hover{filter:brightness(1.07)}
+.g-form .btn:disabled{opacity:.6;cursor:wait}
+.g-erro{grid-column:1/-1;color:#ff8a8a;font-size:13px;min-height:0;margin:0}
+.g-erro:empty{display:none}
+.garantia.ok{display:block;padding:22px 28px}
+.g-ok{display:flex;align-items:center;gap:16px}
+.g-ok b{display:block;font-size:18px}
+.g-ok small{color:#b7bec8;font-size:14px}
+.g-ico{width:46px;height:46px;border-radius:50%;background:var(--accent);color:#1d1f22;display:grid;place-items:center;font-size:22px;font-weight:900;flex-shrink:0}
+.garantia.pop{animation:gPop .5s ease}
+@keyframes gPop{0%{transform:scale(.97);opacity:.4}100%{transform:none;opacity:1}}
+
+.g-modal{position:fixed;inset:0;z-index:200;background:rgba(15,17,20,.6);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.g-modal.on{opacity:1}
+.g-box{position:relative;background:#fff;color:#20242b;border-radius:22px;max-width:420px;width:100%;padding:34px 30px 24px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.7,.2,1);border-top:6px solid var(--accent)}
+.g-modal.on .g-box{transform:none}
+.g-x{position:absolute;right:10px;top:8px;background:none;border:0;font-size:26px;color:#7d8692;cursor:pointer;padding:4px 10px;line-height:1}
+.g-big{font-family:'TorkHead',"Segoe UI",sans-serif;font-weight:900;font-size:56px;line-height:1;letter-spacing:-2px;color:#20242b}
+.g-de{display:inline-block;background:var(--accent);color:#1d1f22;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin:10px 0 16px}
+.g-box h2{font-size:21px;line-height:1.25;margin-bottom:8px;color:#20242b}
+.g-box p{color:#5d6572;font-size:14.5px;line-height:1.55;margin-bottom:20px}
+.g-box .btn{width:100%;padding:14px}
+.g-depois{background:none;border:0;color:#5d6572;font:inherit;font-size:13px;margin-top:12px;cursor:pointer;text-decoration:underline}
+
+@media (max-width:860px){
+  .garantia{grid-template-columns:1fr;gap:20px;padding:24px 20px 22px 24px}
+  .g-txt h3{font-size:20px}
+}
+@media (max-width:520px){.g-form{grid-template-columns:1fr}.g-big{font-size:46px}}
+
+.so-pc{display:inline!important}
+/* =====================================================================
+   CELULAR (até 600px): menos coisa por tela, mais respiro
+   ===================================================================== */
+@media (max-width:600px){
+  .so-pc{display:none!important}
+  body{font-size:15px}
+  section{padding:44px 0!important}
+  .wrap{padding-left:18px;padding-right:18px}
+  .sec-head{margin-bottom:20px;gap:6px}
+  .sec-head h2,.welcome h1,.of-head h1{font-size:24px!important;line-height:1.15}
+  .sec-head>p{font-size:13.5px}
+
+  /* topo: barra do protótipo + barra amarela + cabeçalho mais finos */
+  .proto-top .wrap{min-height:26px}
+  .annbar .wrap{height:40px;gap:10px}
+  .ann-msg small,.ann-selo,.ann-fixo,.ann-num,.ann-link{display:none!important}
+  .ann-msg b{font-size:14px}
+  .ann-next{width:28px;height:28px;font-size:16px}
+  header .wrap{height:56px}
+  .logo img{height:26px}
+  #waTop{padding:8px 12px;font-size:12.5px}
+
+  /* capa: slides empilhados na altura do conteúdo, foto menor, 1 botão forte */
+  .hero{min-height:0!important;height:auto!important}
+  .slides{display:grid!important;height:auto!important;position:relative}
+  .slide{position:relative!important;inset:auto!important;grid-area:1/1;padding:22px 18px 64px!important;gap:18px!important}
+  .s-vis{height:190px!important}
+  .s-photo{transform:none!important;border-radius:18px}
+  .s-shape,.float{display:none!important}
+  .s-kicker{font-size:10.5px;padding:5px 11px;margin-bottom:14px}
+  .s-title{font-size:31px!important;letter-spacing:-1px}
+  .s-text{font-size:14.5px!important;margin:12px 0 18px!important}
+  .s-ctas{flex-direction:column;align-items:stretch;gap:6px}
+  .s-ctas .btn-xl{width:100%;padding:14px;font-size:15px}
+  .s-ctas .btn-ghost{border:0!important;background:none!important;padding:8px;text-decoration:underline;font-size:14px}
+  .hero-nav{bottom:20px}
+
+  /* assistente: só um botão redondo, sem balão automático */
+  .fab{width:54px;height:54px;padding:0;border-radius:50%;font-size:24px;right:16px;bottom:16px;display:grid;place-items:center}
+  .balao{display:none!important}
+
+  /* manual em vídeo: vídeo em pé cabe na tela */
+  .manual{gap:18px!important}
+  .player.vert{max-height:68vh;width:auto;aspect-ratio:9/16;max-width:100%}
+  .manual.vert>div:first-child{display:flex;flex-direction:column;align-items:center}
+  .steps{padding:18px!important}
+  .steps li{padding:10px 12px;font-size:14px}
+  .acts{flex-direction:column}
+  .acts .btn{width:100%}
+
+  /* garantia */
+  .garantia{margin-top:20px!important}
+  .g-txt p{display:none}
+
+  /* apresentação do produto: foto menor, listas mais curtas */
+  .about{margin-top:28px!important;padding:16px!important;gap:18px!important}
+  .about-img{aspect-ratio:4/3!important;max-height:240px}
+  .about h2{font-size:22px!important}
+  .about .lead{font-size:14.5px!important;line-height:1.6}
+  .stats{gap:8px!important}
+  .stat{min-width:0!important;padding:10px!important}
+  .stat b{font-size:19px!important}
+  .feats li{font-size:13.5px}
+  .tech{font-size:13px}
+
+  /* ofertas e vitrine */
+  .of-head{margin-bottom:14px}
+  .of-head .sub{display:none}
+  .timer{padding:5px 10px}
+  .timer b{font-size:17px}
+  .of-body h3{min-height:0}
+  .card .tarja{font-size:10px!important;letter-spacing:.6px}
+  .card-body h3{font-size:13.5px!important;min-height:0;-webkit-line-clamp:2}
+  .card-body .cat{display:none}
+  .preco strong{font-size:19px!important}
+  .comparar{font-size:11.5px}
+  .card-body .btn{font-size:13.5px!important;padding:10px!important}
+  .grid-head h3{font-size:17px}
+
+  /* tutoriais: vídeo menor */
+  #tutPlayer{max-height:60vh;margin:0 auto}
+  .tut-grid{gap:14px}
+
+  /* canal de ofertas / avaliação mais enxutos */
+  .review{gap:18px}
+  .stars{display:none}
+}
+
+/* ===== Club Tork + nova ordem da página do QR ===== */
+.g-txt h3{margin-bottom:16px}
+.g-benef{display:grid;gap:10px}
+.g-b{display:flex;gap:12px;align-items:flex-start;background:#2a2e34;border:1px solid #3a4049;border-radius:14px;padding:12px 14px}
+.g-b b{display:block;font-size:15px;color:#fff}
+.g-b small{display:block;font-size:12.5px;color:#b7bec8;line-height:1.4;margin-top:2px}
+.g-b-ico{flex-shrink:0;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(252,210,25,.14);color:var(--accent)}
+.g-club{position:relative;background:linear-gradient(135deg,#2b2410 0%,#1d1f22 60%);border:1px solid transparent;
+  background-clip:padding-box;box-shadow:0 0 0 1px rgba(252,210,25,.55),0 10px 30px rgba(252,210,25,.10)}
+.g-club .g-b-ico{background:linear-gradient(135deg,#ffe680,#d9a90a);color:#1d1f22;font-size:20px;box-shadow:0 4px 14px rgba(252,210,25,.35)}
+.g-club b{color:#ffe680}
+.g-excl{font-style:normal;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(135deg,#ffe680,#d9a90a);color:#1d1f22;padding:2px 7px;border-radius:5px;margin-left:6px;vertical-align:2px}
+.g-selo{background:transparent!important;color:var(--accent)!important;border:1px solid rgba(252,210,25,.45);padding:4px 10px!important}
+.g-ok-list{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;padding-left:62px}
+.g-ok-list span{background:#2a2e34;border:1px solid #3a4049;border-radius:999px;padding:7px 14px;font-size:13.5px}
+.g-ok-list span.club{color:#ffe680;border-color:rgba(252,210,25,.55);background:linear-gradient(135deg,#2b2410,#1d1f22)}
+.g-ok-list i{font-style:normal;margin-right:4px}
+.g-club-btn{background:linear-gradient(135deg,#ffe680,#d9a90a)!important;color:#1d1f22!important;padding:9px 18px;font-size:13.5px}
+.g-pop-benef{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-4px 0 20px}
+.g-pop-benef>div{border:1px solid var(--line);border-radius:14px;padding:14px 10px;background:#f6f7f9}
+.g-pop-benef b{display:block;font-family:'TorkHead',"Segoe UI",sans-serif;font-weight:900;font-size:26px;line-height:1.1;color:#20242b}
+.g-pop-benef small{display:block;font-size:12px;color:#5d6572;margin-top:4px;line-height:1.3}
+.g-pop-benef .club{background:linear-gradient(135deg,#1d1f22,#2b2410);border-color:#d9a90a}
+.g-pop-benef .club b{color:#ffe680;font-size:21px;padding-top:4px}
+.g-pop-benef .club small{color:#d7c58a}
+.ofertas-qr{padding-top:24px!important}
+.sobre-produto{padding-top:24px!important}
+.ofertas-qr{padding-bottom:24px!important}
+.ofertas-qr+#produtos{padding-top:32px!important}
+.sobre-produto .about{margin-top:0}
+@media (max-width:600px){
+  .g-ok-list{padding-left:0}
+  .g-b{padding:10px 12px}
+  .g-b small{font-size:12px}
+}
+
+/* ===== 16/12: capa no celular, canal de achadinhos, ofertas no padrão da vitrine, vídeos em carrossel ===== */
+.s-photo img{object-position:var(--pos,center)}
+
+/* Por dentro da Tork: carrossel */
+.inst-side{display:flex;align-items:center;gap:16px}
+.inst-side p{margin:0}
+.inst-arrows{display:flex;gap:8px;flex-shrink:0}
+.inst-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#20242b;font-size:17px;cursor:pointer;transition:.15s}
+.inst-arrows button:hover{background:var(--accent);border-color:var(--accent)}
+.inst-grid{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.inst-grid::-webkit-scrollbar{display:none}
+.inst-card{scroll-snap-align:start}
+@media (max-width:1000px){.inst-grid{grid-auto-columns:calc((100% - 36px)/3)}}
+@media (max-width:600px){.inst-grid{grid-auto-columns:46%!important;gap:12px}.inst-arrows{display:none}}
+
+/* Canal de achadinhos: cupom amarelo */
+.ach{position:relative;background:#fcd219;color:#141414;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(160,125,0,.28)}
+.ach-fita{background:#141414;color:#fcd219;overflow:hidden;white-space:nowrap;font-family:'TorkHead',sans-serif;font-weight:900;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.ach-fita-in{display:inline-flex;padding:9px 0;animation:achFita 22s linear infinite}
+.ach-fita span{padding:0 22px;position:relative}
+.ach-fita span::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;background:#fcd219;transform:translateY(-50%) rotate(45deg)}
+@keyframes achFita{to{transform:translateX(-50%)}}
+.ach-corpo{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;position:relative;
+  background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.035) 0 14px,transparent 14px 28px)}
+.ach-txt{padding:30px 34px 32px}
+.ach-selo{display:inline-flex;align-items:center;gap:7px;background:#141414;color:#fff;font-size:12px;font-weight:700;letter-spacing:.4px;padding:6px 12px 6px 9px;border-radius:999px}
+.ach-selo svg{color:#25d366}
+.ach h3{font-family:'TorkHead',sans-serif;font-weight:900;font-size:44px;line-height:.98;letter-spacing:-1.5px;margin:16px 0 12px;color:#141414}
+.ach h3 em{font-style:normal;color:#141414;background:#fff;padding:0 8px;border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ach p{font-size:15.5px;line-height:1.45;color:#2c2a22;max-width:420px;margin:0}
+.ach p b{color:#141414}
+.ach-lista{list-style:none;padding:0;margin:16px 0 22px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.ach-lista li{position:relative;padding-left:16px;font-weight:700;font-size:14px}
+.ach-lista li::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;background:#141414;transform:translateY(-50%) rotate(45deg)}
+.ach-btn{display:inline-flex;align-items:center;gap:10px;background:#141414;color:#fff!important;font-weight:800;font-size:16px;padding:16px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 0 -4px rgba(0,0,0,.22);transition:.15s}
+.ach-btn span{color:#fcd219;font-size:19px;transition:transform .15s}
+.ach-btn:hover{transform:translateY(-2px)}
+.ach-btn:hover span{transform:translateX(4px)}
+/* lado dos cupons, separado por picote */
+.ach-cupons{position:relative;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:10px;border-left:2px dashed rgba(20,20,20,.35)}
+.ach-cupons::before,.ach-cupons::after{content:"";position:absolute;left:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg,#f4f6f9)}
+.ach-cupons::before{top:-14px}.ach-cupons::after{bottom:-14px}
+.ach-cap{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#4a4428;margin-bottom:2px}
+.ach-cupom{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:10px 14px 10px 10px;box-shadow:0 6px 16px rgba(120,90,0,.18);transform:rotate(-1.2deg)}
+.ach-cupom:nth-child(3){transform:rotate(1deg) translateX(10px)}
+.ach-cupom:nth-child(4){transform:rotate(-.6deg)}
+.ach-pct{flex-shrink:0;width:64px;height:52px;display:grid;place-items:center;background:#141414;color:#fcd219;border-radius:9px;font-family:'TorkHead',sans-serif;font-weight:900;font-size:21px;letter-spacing:-.5px}
+.ach-info{min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.ach-info span{grid-column:1/-1;font-size:12.5px;color:#4a525e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-info strong{font-family:'TorkHead',sans-serif;font-weight:900;font-size:20px;color:#141414}
+.ach-info s{font-size:12px;color:#8a919c}
+@media (max-width:860px){
+  .ach-corpo{grid-template-columns:1fr}
+  .ach-cupons{border-left:0;border-top:2px dashed rgba(20,20,20,.35);padding:22px 18px 24px}
+  .ach-cupons::before,.ach-cupons::after{top:-15px;bottom:auto;left:auto}
+  .ach-cupons::before{left:-14px}.ach-cupons::after{right:-14px}
+}
+@media (max-width:600px){
+  .ach{border-radius:18px}
+  .ach-txt{padding:22px 18px 22px}
+  .ach h3{font-size:34px;letter-spacing:-1px}
+  .ach p{font-size:14.5px}
+  .ach-lista{gap:6px 14px;margin:14px 0 18px}
+  .ach-lista li{font-size:13px}
+  .ach-btn{width:100%;justify-content:center;padding:15px}
+  .ach-cupom:nth-child(3){transform:rotate(1deg)}
+  .ach-cupom:nth-child(4){display:none}
+}
+@media (prefers-reduced-motion:reduce){.ach-fita-in{animation:none}}
+
+/* Ofertas relâmpago no celular: igual à vitrine, dois por tela */
+@media (max-width:600px){
+  .of-track{grid-auto-columns:calc((100% - 10px)/2)!important;gap:10px}
+  .of-card{border-radius:16px}
+  .of-card .tarja{font-size:9.5px;letter-spacing:.5px;padding:6px 8px;white-space:nowrap;overflow:hidden}
+  .of-card .tarja b{font-size:13px}
+  .of-img img{padding:12px}
+  .of-body{padding:4px 10px 12px;gap:4px}
+  .of-body .cat{display:none}
+  .of-body h3{font-size:13.5px!important;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+  .of-price{flex-direction:column;align-items:flex-start;gap:0;margin:4px 0 8px}
+  .of-price strong{font-size:19px!important}
+  .of-price s{font-size:11.5px}
+  .of-body .btn{font-size:12px!important;padding:10px 6px!important;white-space:normal;line-height:1.2}
+}
+
+/* Capa no celular: moldura mais alta para a foto caber */
+@media (max-width:600px){
+  .s-vis{height:auto!important;aspect-ratio:6/5}
+  .s-photo img{object-position:var(--pos-m,var(--pos,center))}
+}
+
+/* ===== 17/12: Torkinho, passo a passo com check, clipes ===== */
+/* botão flutuante com o mascote */
+.tk-fab{display:flex;align-items:center;justify-content:center;padding:13px 22px;overflow:visible;border-radius:999px;transition:transform .2s}
+.tk-fab:hover{transform:translateY(-2px)}
+.tk-fab-img{position:absolute;left:50%;bottom:calc(100% - 6px);margin-left:-37px;height:120px;width:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transform-origin:50% 100%;animation:tkAceno 4s ease-in-out 1.2s infinite}
+.tk-fab-txt{font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap}
+.tk-fab-txt b{font-weight:900}
+@keyframes tkAceno{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-7deg)}82%{transform:rotate(5deg)}88%{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.tk-fab-img{animation:none}}
+.balao{bottom:178px}
+.balao b{display:block;margin-bottom:2px}
+/* cabeçalho e apresentação no chat */
+.chat-head .tk-av{width:42px;height:42px;background:var(--accent);overflow:hidden;padding:0}
+.chat-head .tk-av img{width:100%;height:100%;object-fit:cover}
+.tk-intro{display:flex;align-items:flex-end;gap:12px;background:linear-gradient(135deg,#fcd219,#f5c400);border-radius:14px;padding:12px 14px 0 8px;margin-bottom:4px;overflow:hidden;flex-shrink:0}
+.tk-intro img{height:84px;width:auto;flex-shrink:0;margin-bottom:-2px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.tk-intro div{padding-bottom:12px;color:#141414}
+.tk-intro b{display:block;font-family:'TorkHead',sans-serif;font-weight:900;font-size:20px;line-height:1}
+.tk-intro span{display:block;font-size:12px;font-weight:700;margin:3px 0 6px}
+.tk-intro small{display:block;font-size:12.5px;line-height:1.35;color:#3b3519}
+.tk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tk-btn img{width:30px;height:30px;border-radius:50%;background:#fff;object-fit:cover;margin:-6px 0}
+body.chat-aberto .tk-fab,body.chat-aberto .balao{opacity:0;pointer-events:none}
+.tk-intro small{display:none}
+/* capa com a foto do produto (produtos sem foto de capa própria) */
+.s-photo img.ph-prod{object-fit:contain;background:#fff;padding:18px}
+/* passo a passo: bolinha para marcar */
+.steps-dica{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.steps li{align-items:center}
+.steps li .st-txt{flex:1}
+.st-check{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:2px solid #b9c0ca;background:#fff;display:grid;place-items:center;transition:.15s}
+.steps li:hover .st-check{border-color:var(--accent)}
+.steps li.done{text-decoration:none}
+.steps li.done .st-txt{text-decoration:line-through;color:var(--muted)}
+.steps li.done::before{content:counter(s);background:var(--bg);border-color:var(--line);color:inherit}
+.steps li.done .st-check{background:var(--ok);border-color:var(--ok)}
+.steps li.done .st-check::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.steps li:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){
+  .tk-fab{width:auto!important;height:auto!important;padding:8px 14px!important;border-radius:999px!important;right:12px!important;bottom:12px!important;font-size:12.5px!important}
+  .tk-fab-img{height:86px;margin-left:-26px}
+  .tk-intro img{height:78px}
+}
 </style>
 </head>
 <body>
 
-<div class="proto-aviso" style="background:#fcd219;color:#111;text-align:center;font:600 14px/1.4 system-ui,sans-serif;padding:8px 12px">Protótipo META-MORFOSE · proposta da squad Comercial para 2027 · não é o site oficial da Tork Tools</div>
-
-<!-- Barra só do protótipo: simula o QR Code de cada produto. Remover na versão final. -->
-<div class="proto"><div class="wrap"><details><summary>Protótipo · simular QR Code</summary>
+<div class="proto-top"><div class="wrap">
+  <span>Protótipo META-MORFOSE · proposta da squad Comercial para 2027 · não é o site oficial da Tork Tools</span>
+  <details class="proto"><summary>Simular QR Code</summary>
   <label>Abrir como se o QR fosse de:
   <select id="demoSel" onchange="go(this.value)"></select></label>
-</details></div></div>
+  </details>
+</div></div>
+<!-- BARRA DE AVISOS (amarela, com régua) -->
+<div class="annbar" id="annbar">
+  <div class="wrap">
+    <div class="ann-fixo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>Aprenda, compare e resolva.</b></div>
+    <div class="ann-rot" id="annRot" aria-live="polite"></div>
+    <a class="ann-link" id="annLink" href="#">Ver</a>
+    <button class="ann-next" onclick="annShow(annI+1)" aria-label="Próximo aviso">›</button>
+  </div>
+  <i class="ann-regua" aria-hidden="true"></i>
+</div>
 
 <header>
   <div class="wrap">
@@ -440,7 +916,6 @@ footer *{color:inherit}
       <a href="#manual">Meu produto</a>
       <a href="#ofertas">Ofertas</a>
       <a href="#produtos">Produtos</a>
-      <a href="#tutoriais">Tutoriais</a>
       <a href="#lojas">Lojas oficiais</a>
     </nav>
     <a class="btn btn-primary" id="waTop" target="_blank" rel="noopener">Canal de ofertas</a>
@@ -449,32 +924,45 @@ footer *{color:inherit}
 
 <!-- ENTRADA: slides de impacto -->
 <div class="hero" id="hero" aria-roledescription="carrossel">
-  <div class="hero-grid"></div>
-  <div class="watermark">TORK</div>
   <div class="slides" id="slides"></div>
   <div class="hero-nav"><div class="wrap"><div id="heroDots" style="display:contents"></div>
     <div class="arrows"><button onclick="heroGo(-1,true)" aria-label="Anterior">←</button><button onclick="heroGo(1,true)" aria-label="Próximo">→</button></div>
   </div></div>
 </div>
-<div class="ticker" aria-hidden="true"><div id="tickerTxt"></div></div>
+
 
 <!-- 1. BOAS-VINDAS + MANUAL EM VÍDEO -->
 <div class="welcome" id="manual">
   <div class="wrap" id="welcomeBox"></div>
 </div>
 
+<!-- OFERTAS RELÂMPAGO (só na página do QR; na inicial elas ficam no topo) -->
+<section id="ofertasQR" class="ofertas-qr" style="display:none"><div class="wrap"></div></section>
+
 <!-- 2. CANAL DE OFERTAS NO WHATSAPP -->
 <section id="ofertas" style="padding-top:20px">
   <div class="wrap">
-    <div class="wa-band">
-      <div class="ic"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff" aria-label="WhatsApp" role="img"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></div>
-      <div>
-        <h3>Canal de Achadinhos da Tork Tools</h3>
-        <p>Entre no nosso canal no WhatsApp e receba primeiro as promoções, cupons e lançamentos Vollekz nos marketplaces.</p>
-        <div class="flash"><span>⚡ Ofertas relâmpago</span><span>🎟️ Cupons</span><span>🆕 Lançamentos</span></div>
+    <div class="ach">
+      <div class="ach-fita" aria-hidden="true"><div class="ach-fita-in"><span>Oferta relâmpago</span><span>Cupom exclusivo</span><span>Lançamento Vollekz</span><span>Preço de lojista</span><span>Oferta relâmpago</span><span>Cupom exclusivo</span><span>Lançamento Vollekz</span><span>Preço de lojista</span></div></div>
+      <div class="ach-corpo">
+        <div class="ach-txt">
+          <span class="ach-selo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 5.45 0 9.884 4.434 9.881 9.892-.003 5.45-4.437 9.884-9.885 9.884M20.464 3.488A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Canal no WhatsApp · grátis</span>
+          <h3>Achadinhos<br>da <em>Tork Tools</em></h3>
+          <p>Preço baixo some rápido. No canal, você recebe a oferta <b>antes de todo mundo</b>.</p>
+          <ul class="ach-lista"><li>Ofertas relâmpago</li><li>Cupons exclusivos</li><li>Lançamentos Vollekz</li></ul>
+          <a class="ach-btn" id="waBand" target="_blank" rel="noopener" onclick="track('whatsapp_canal')">Quero os achadinhos <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ach-cupons" id="achCupons" aria-label="Exemplos de ofertas"></div>
       </div>
-      <a class="btn btn-primary btn-xl" id="waBand" target="_blank" rel="noopener" onclick="track('whatsapp_canal')">Entrar no canal</a>
     </div>
+  </div>
+</section>
+
+<!-- POR DENTRO DA TORK (vídeos institucionais) -->
+<section id="institucional" class="inst">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="tag">Nossa rotina</span><h2>Por dentro da Tork</h2></div><div class="inst-side"><p>A equipe, os produtos e o dia a dia da Tork.</p><div class="inst-arrows"><button onclick="instScroll(-1)" aria-label="Vídeo anterior">←</button><button onclick="instScroll(1)" aria-label="Próximo vídeo">→</button></div></div></div>
+    <div class="inst-grid" id="instGrid"></div>
   </div>
 </section>
 
@@ -504,32 +992,22 @@ footer *{color:inherit}
   </div>
 </section>
 
-<!-- 5. CATÁLOGO -->
+<!-- 5. CATEGORIAS + CATÁLOGO -->
 <section id="produtos">
   <div class="wrap">
-    <div class="sec-head">
-      <div><span class="tag">Mais da Tork</span><h2>Vollekz e mais vendidos</h2><p>Veja o vídeo e compare o preço nas nossas lojas oficiais.</p></div>
-      <div class="filters">
-        <div id="chips" class="filters"></div>
-        <select class="sort" id="sort" onchange="renderCatalog()">
-          <option value="rel">Relevância</option>
-          <option value="asc">Menor preço</option>
-          <option value="desc">Maior preço</option>
-        </select>
-      </div>
+    <div class="sec-head"><div><span class="tag">Mais da Tork</span><h2>Encontre o que precisa</h2></div>
+      <a class="ver-todos" href="#grid" onclick="setCat('Todos')">Ver todos →</a></div>
+    <div class="cat-row" id="catRow"></div>
+    <div class="grid-head">
+      <h3 id="gridTitle">Vollekz e mais vendidos</h3>
+      <select class="sort" id="sort" onchange="renderCatalog()" aria-label="Ordenar">
+        <option value="rel">Relevância</option>
+        <option value="asc">Menor preço</option>
+        <option value="desc">Maior preço</option>
+      </select>
     </div>
     <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<!-- 6. TUTORIAIS -->
-<section id="tutoriais">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="tag">Aprenda</span><h2>Todos os tutoriais</h2><p>Primeiro uso, dicas e manutenção.</p></div></div>
-    <div class="tut-grid">
-      <div class="player" id="tutPlayer"></div>
-      <div class="tut-list" id="tutList"></div>
-    </div>
+    <div class="mais"><button class="btn btn-ghost" id="maisBtn" onclick="verMais()">Ver mais produtos</button></div>
   </div>
 </section>
 
@@ -540,6 +1018,9 @@ footer *{color:inherit}
     <div class="stores" id="stores"></div>
   </div>
 </section>
+
+<!-- SOBRE O PRODUTO (página do QR: fica no fim) -->
+<section id="sobreProduto" class="sobre-produto" style="display:none"></section>
 
 <footer>
   <div class="wrap">
@@ -566,12 +1047,12 @@ footer *{color:inherit}
 </div>
 
 <!-- assistente virtual Tork (META-MORFOSE) — configuração em CONFIG_AGENTE, no script -->
-<div class="balao" id="chatBalao" role="button" tabindex="0" onclick="toggleChat(true)" onkeydown="if(event.key==='Enter')toggleChat(true)"><b>Oi!</b> Sou o assistente da Tork Tools, como posso ajudar?<button aria-label="Fechar" onclick="event.stopPropagation();this.parentNode.classList.remove('show')">×</button></div>
-<button class="fab" onclick="toggleChat()">🤖 Assistente Tork</button>
+<div class="balao" id="chatBalao" role="button" tabindex="0" onclick="toggleChat(true)" onkeydown="if(event.key==='Enter')toggleChat(true)"><b>Oi! Eu sou o Torkinho.</b> Tem dúvida sobre alguma ferramenta? É só chamar.<button aria-label="Fechar" onclick="event.stopPropagation();this.parentNode.classList.remove('show')">×</button></div>
+<button class="fab tk-fab" onclick="toggleChat()" aria-label="Falar com o Torkinho, assistente da Tork Tools"><img class="tk-fab-img" src="assets/torkinho.webp" alt=""><span class="tk-fab-txt">Fale com o <b>Torkinho</b></span></button>
 <div class="chat" id="chat">
   <div class="chat-head">
-    <div class="av">T</div>
-    <div><b>Assistente Tork</b><small id="chatStatus">● online</small></div>
+    <div class="av tk-av"><img src="assets/torkinho-rosto.webp" alt="Torkinho"></div>
+    <div><b>Torkinho</b><small id="chatStatus">● online</small></div>
     <button class="close" style="margin-left:auto" onclick="toggleChat(false)">×</button>
   </div>
   <div class="chat-msgs" id="msgs"></div>
@@ -616,7 +1097,7 @@ const PRODUTOS = [
    specs:["2 litros","3 em 1: espuma e pulverização","2 bicos intercambiáveis"],
    stats:[["2 L","reservatório"],["3 em 1","espuma + pulverização"],["2","bicos"]],
    video:"mp4:snow",youtube:"https://youtube.com/shorts/x7K5uf2xl5Y",vertical:true,poster:"assets/img-f6ea211297.jpg",foto:"assets/img-ffb7164577.jpg",heroImg:"snow",manual:"",
-   passos:["Alivie a pressão pela válvula e abra o reservatório","Abasteça com até 2 litros da solução já diluída","Escolha o bico: espuma (Snow Foam) ou pulverização","Feche e bombeie até sentir a pressão","Aplique e use a trava do gatilho para jato contínuo"],
+   passos:["Encaixe o tubo de sucção na tampa e a rosqueie.","Encaixe a válvula na posição correta no bico e rosqueie o primeiro bico.","Escolha agora o bico da sua escolha e rosqueie.","Verifique se todas as partes estão devidamente vedadas.","Por último, faça bastante pressão e está pronto para o uso."],
    combina:[],
    links:{ml:"https://meli.la/2Wsd5fP",sh:"",az:"",mg:""},precos:{ml:37.90,sh:43.90,az:39.90,mg:37.91}},
   {id:"VK-F550",baseSku:"50324",nome:"Pistola de Pintura Elétrica Vollekz Force 550",curto:"Pistola de Pintura Force 550",marca:"Vollekz",cat:"Pintura",e:"🎨",
@@ -637,6 +1118,10 @@ const PRODUTOS = [
 /* ===================================================================== */
 
 /* Mais SKUs Vollekz na vitrine: vêm direto da base (base-produtos). Para trocar a seleção, edite a lista de SKUs. */
+/* clipes dos produtos: aparecem só para quem comprou (página do QR Code) */
+const CLIPES={"50280":"assets/clipe-serra.mp4","50569":"assets/clipe-escada.mp4"};
+/* preços e links extras por produto (lojas que não estão na base) */
+const EXTRAS_LOJA={"50280":{az:{preco:580.90,link:"https://www.amazon.com.br/dp/B0H34L1DNL"}}};
 const DESTAQUES_VK=["50191","50280","50194","50331","50442","50569","50274","50235","50545","50546","50298","50306","50426","E00041"];
 (function(){
   const MKB={"Mercado Livre":"ml","Shopee":"sh","Magalu":"mg"};
@@ -645,11 +1130,12 @@ const DESTAQUES_VK=["50191","50280","50194","50331","50442","50569","50274","502
   DESTAQUES_VK.forEach(sku=>{
     const b=B.find(x=>x.sku===sku); if(!b) return;
     const precos={},links={};
-    (b.ofertas||[]).forEach(o=>{const k=MKB[o.marketplace]; if(k&&o.preco){precos[k]=o.preco;links[k]=o.link||"";}});
+    (b.ofertas||[]).forEach(o=>{const k=MKB[o.marketplace]; if(k&&o.preco&&!(k in precos)){precos[k]=o.preco;links[k]=o.link||"";}});
+    Object.entries(EXTRAS_LOJA[sku]||{}).forEach(([k,o])=>{precos[k]=o.preco;links[k]=o.link;});
     if(!Object.keys(precos).length) return;
     const specs=(b.ficha_tecnica||"").split(/\.\s+|;\s+/).map(x=>x.replace(/\.$/,"").trim()).filter(Boolean).slice(0,6);
     PRODUTOS.push({...b,id:b.sku,nome:b.nome,curto:b.nome.length>48?b.nome.slice(0,46)+"…":b.nome,marca:"Vollekz",cat:b.categoria,e:EMO[b.categoria]||"🛠️",
-      desc:b.descricao_curta||"",specs:specs.length?specs:["Veja a ficha completa no anúncio da loja"],video:"",precos,links});
+      desc:b.descricao_curta||"",specs:specs.length?specs:["Veja a ficha completa no anúncio da loja"],video:CLIPES[sku]||"",clipe:!!CLIPES[sku],vertical:!!CLIPES[sku],passos:[],precos,links});
   });
 })();
 const DEMOS=PRODUTOS.filter(p=>p.video);
@@ -689,9 +1175,9 @@ function playerHTML(p,titulo){
    OFERTAS RELÂMPAGO — edite aqui (mkt: ml, sh, az ou mg)
    ===================================================================== */
 const OFERTAS = [
-  {nome:"Esmerilhadeira Angular Makita GA9020 9\" 2200W",marca:"Makita",de:899.88,por:664.90,mkt:"ml",link:"",foto:"assets/img-90f5e87cba.jpg",fit:"cover"},
-  {nome:"Bomba Pressurizadora Vollekz VPR270 270W 3340 L/h",marca:"Vollekz",de:389.39,por:284.90,mkt:"ml",link:"",foto:"assets/img-7b6338c11a.jpg",fit:"contain"},
-  {nome:"Serra Circular 7.1/4\" 1400W 110V UCS18538-9 Ingco",marca:"Ingco",de:944.33,por:699.90,mkt:"ml",link:"",foto:"assets/img-eb201c1460.jpg",fit:"contain"},
+  {nome:"Processador de Alimentos 7 Discos PA7 PRO Skymsen",marca:"Skymsen",de:6025.90,por:5477.00,mkt:"ml",link:"https://www.mercadolivre.com.br/up/MLBU3486807073?pdp_filters=item_id:MLB4252148185",foto:"assets/oferta-skymsen.jpg",fit:"contain"},
+  {nome:"Máquina de Solda Inversora 150A Touch 150 Bivolt Boxer",marca:"Boxer",de:679.90,por:624.00,mkt:"ml",link:"",foto:"assets/oferta-boxer.jpg",fit:"contain"},
+  {nome:"Repuxadeira Elétrica Spotcar V8 Brasil 840E Monofásica",marca:"V8 Brasil",de:1439.90,por:1290.00,mkt:"ml",link:"",foto:"assets/oferta-spotcar.jpg",fit:"contain"},
   {nome:"Cortador Riscador de Piso e Porcelanato Cortag 100 cm HD1000 G2",marca:"Cortag",de:488.74,por:299.90,mkt:"ml",link:"",foto:"assets/img-5e4f51d221.jpg",fit:"contain"}
 ];
 function renderOfertas(box){
@@ -705,21 +1191,24 @@ function renderOfertas(box){
     </div>
     <div class="of-track" id="ofTrack">${OFERTAS.map((o,i)=>`
       <article class="of-card">
-        <div class="of-img ${o.fit==="cover"?"cover":""}"><img src="${o.foto}" alt="${o.nome}" loading="lazy">
-          <span class="of-off">-${pct(o)}%</span>${o.marca==="Vollekz"?'<span class="of-vk">VOLLEKZ</span>':""}</div>
+        <div class="tarja"><span>⚡ Oferta relâmpago</span><b>-${pct(o)}%</b></div>
+        <div class="of-img ${o.fit==="cover"?"cover":""}"><img src="${o.foto}" alt="${o.nome}" loading="lazy"></div>
         <div class="of-body">
-          <span class="cat">${o.marca}</span>
+          <span class="cat">${o.marca==="Vollekz"?"Vollekz · marca própria":o.marca}</span>
           <h3>${o.nome}</h3>
-          <div class="of-price"><s>de ${brl(o.de)}</s><strong>por ${brl(o.por)}</strong>
-            <span class="of-save">Economize ${brl(o.de-o.por)}</span></div>
-          <div class="of-mkt"><span class="dot"></span>no ${MKT[o.mkt].nome}</div>
-          <a class="btn btn-primary" href="${withUtm(o.link||MKT[o.mkt].url,"utm_content=oferta_"+(i+1))}" target="_blank" rel="noopener" onclick="track('oferta',{i:${i+1},mkt:'${o.mkt}'})">Ir para a oferta →</a>
+          <div class="of-price"><s>${brl(o.de)}</s><strong>${brl(o.por)}</strong></div>
+          <a class="btn btn-primary" href="${withUtm(o.link||MKT[o.mkt].url,"utm_content=oferta_"+(i+1))}" target="_blank" rel="noopener" onclick="track('oferta',{i:${i+1},mkt:'${o.mkt}'})">Ver no ${MKT[o.mkt].nome}</a>
         </div>
       </article>`).join("")}</div>`;
   const t=document.getElementById("ofTimer");
   const tick=()=>{const n=new Date(),f=new Date(n);f.setHours(23,59,59,999);let s=Math.max(0,Math.floor((f-n)/1000));
     const p=x=>String(x).padStart(2,"0");t.textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;};
   tick(); clearInterval(window._ofT); window._ofT=setInterval(tick,1000);
+}
+function renderAchadinhos(){
+  const box=document.getElementById("achCupons"); if(!box||!OFERTAS.length) return;
+  box.innerHTML=`<small class="ach-cap">Do jeito que chega no canal</small>`+OFERTAS.slice(0,3).map(o=>{const pct=Math.round((1-o.por/o.de)*100);
+    return `<div class="ach-cupom"><b class="ach-pct">-${pct}%</b><div class="ach-info"><span>${o.nome}</span><strong>${brl(o.por)}</strong><s>${brl(o.de)}</s></div></div>`;}).join("");
 }
 function ofScroll(d){const tr=document.getElementById("ofTrack");const c=tr.querySelector(".of-card");tr.scrollBy({left:d*(c.offsetWidth+18),behavior:"smooth"});}
 
@@ -733,30 +1222,154 @@ function renderWelcome(){
   const p=atual, key="tork_passos_"+p.id;
   let feitos=[]; try{feitos=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
   box.innerHTML = `<span class="tag">${p.marca==="Vollekz"?"Vollekz · marca própria Tork Tools":"Tork Tools"}</span>
-    <h1>Manual em vídeo</h1>
-    <p class="sub"><b style="color:var(--txt)">${p.nome}</b> · assista ao manual em vídeo e siga o passo a passo para começar do jeito certo.</p>
+    <h1>${p.clipe?"Vídeo do produto":"Manual em vídeo"}</h1>
+    <p class="sub"><b style="color:var(--txt)">${p.nome}</b> · ${p.clipe?"veja o produto em ação e tire suas dúvidas com o Torkinho.":"assista ao manual em vídeo e siga o passo a passo para começar do jeito certo."}</p>
     <div class="manual ${isVert(p)?"vert":""}">
       <div><div class="player ${isVert(p)?"vert":""}">${playerHTML(p,"Manual em vídeo · "+p.nome)}</div>${ytLink(p)}</div>
       <div class="steps">
-        <h3>Primeiro uso</h3>
+        ${p.passos.length?`<h3>Primeiro uso</h3>
+        <p class="steps-dica">Toque em cada passo para marcar como feito.</p>
         <div class="progress"><i id="prog"></i></div>
-        <ol id="stepList">${p.passos.map((s,i)=>`<li data-i="${i}" class="${feitos.includes(i)?"done":""}">${s}</li>`).join("")}</ol>
+        <ol id="stepList">${p.passos.map((s,i)=>`<li data-i="${i}" class="${feitos.includes(i)?"done":""}" role="checkbox" aria-checked="${feitos.includes(i)}" tabindex="0"><span class="st-txt">${s}</span><span class="st-check" aria-hidden="true"></span></li>`).join("")}</ol>`:`<h3>Ficou com alguma dúvida?</h3>
+        <p class="steps-dica" style="margin-bottom:14px">O Torkinho conhece a ficha técnica, o que vem na caixa e as perguntas de quem já comprou.</p>`}
         <div class="acts">
           ${p.manual?`<a class="btn btn-ghost" href="${p.manual}" target="_blank" rel="noopener" onclick="track('manual_pdf',{sku:'${p.id}'})">📄 Baixar manual em PDF</a>`:""}
-          <button class="btn btn-primary" onclick="toggleChat(true)">🤖 Tirar uma dúvida</button>
+          <button class="btn btn-primary" onclick="toggleChat(true)">Tirar dúvidas com o Torkinho</button>
           <a class="btn btn-ghost" href="#avaliar">⭐ Avaliar minha compra</a>
         </div>
       </div>
     </div>
-    ${aboutHTML(p)}`;
-  const upd=()=>{document.getElementById("prog").style.width=(feitos.length/p.passos.length*100)+"%";};
-  document.querySelectorAll("#stepList li").forEach(li=>li.onclick=()=>{
-    const i=+li.dataset.i; feitos=feitos.includes(i)?feitos.filter(x=>x!==i):[...feitos,i];
-    li.classList.toggle("done"); upd(); try{localStorage.setItem(key,JSON.stringify(feitos))}catch(e){}
+    ${garantiaHTML(p)}`;
+  const sob=document.getElementById("sobreProduto"); sob.innerHTML=`<div class="wrap">${aboutHTML(p)}</div>`; sob.style.display="";
+  const of=document.getElementById("ofertasQR"); renderOfertas(of.querySelector(".wrap")); of.style.display="";
+  const prod=document.getElementById("produtos"); of.after(prod);
+  const upd=()=>{const g=document.getElementById("prog"); if(g) g.style.width=(feitos.length/p.passos.length*100)+"%";};
+  document.querySelectorAll("#stepList li").forEach(li=>{
+    li.onclick=()=>{
+      const i=+li.dataset.i; feitos=feitos.includes(i)?feitos.filter(x=>x!==i):[...feitos,i];
+      li.classList.toggle("done"); li.setAttribute("aria-checked",li.classList.contains("done")); upd(); try{localStorage.setItem(key,JSON.stringify(feitos))}catch(e){}
+    };
+    li.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();li.click();}};
   });
   upd(); track("qr_scan",{sku:p.id});
+  ligarGarantia(p);
 }
 
+
+
+/* =====================================================================
+   GARANTIA ESTENDIDA — cadastro do cliente (+1 mês de garantia)
+   webhook: endereço que recebe os cadastros (ex.: webhook do n8n que grava
+   numa planilha/CRM). Vazio = modo apresentação: o cadastro fica salvo só
+   neste navegador (localStorage "tork_garantia_cadastros").
+   ===================================================================== */
+const CONFIG_GARANTIA = {
+  webhook: "",
+  mesesExtra: 1,
+  popup: true,          // abre o convite quando a pessoa chega pelo QR Code
+  popupAtraso: 900,     // ms depois de abrir a página
+  clubLink: ""          // link de convite do grupo Club Tork (WhatsApp). Vazio = botão some
+};
+const gKey=p=>"tork_garantia_"+p.id;
+function garantiaFeita(p){try{return !!localStorage.getItem(gKey(p))}catch(e){return false}}
+function garantiaHTML(p){
+  const m=CONFIG_GARANTIA.mesesExtra, txt=m===1?"1 mês":m+" meses";
+  if(garantiaFeita(p)) return `<div class="garantia ok" id="garantia">
+    <div class="g-ok"><span class="g-ico">✓</span><div><b>Benefícios ativados</b><small>Guarde a nota fiscal do ${esc(p.curto||p.nome)}.</small></div></div>
+    <div class="g-ok-list">
+      <span><i>🛡</i> +${txt} de garantia no produto</span>
+      <span class="club"><i>♛</i> Você faz parte do Club Tork</span>
+      ${CONFIG_GARANTIA.clubLink?`<a class="btn g-club-btn" href="${CONFIG_GARANTIA.clubLink}" target="_blank" rel="noopener" onclick="track('club_entrar',{sku:'${p.id}'})">Entrar no grupo do Club Tork</a>`:""}
+    </div></div>`;
+  return `<div class="garantia" id="garantia">
+    <div class="g-txt">
+      <span class="g-selo">Cadastro de cliente · grátis</span>
+      <h3>Preencha seus dados, assista ao tutorial e <em>desbloqueie seus benefícios</em>.</h3>
+      <div class="g-benef">
+        <div class="g-b"><span class="g-b-ico">🛡</span><div><b>+${txt} de garantia</b><small>no produto desta nota fiscal</small></div></div>
+        <div class="g-b g-club"><span class="g-b-ico">♛</span><div><b>Acesso ao Club Tork <em class="g-excl">exclusivo</em></b><small>grupo só para clientes, com cupons e promoções que não saem em nenhum outro lugar</small></div></div>
+      </div>
+    </div>
+    <form class="g-form" id="gForm" novalidate>
+      <label><span>Nome</span><input name="nome" autocomplete="name" placeholder="Seu nome completo" required></label>
+      <label><span>E-mail</span><input name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+      <label><span>Telefone (WhatsApp)</span><input name="telefone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(11) 99999-9999" required></label>
+      <label><span>Nº da nota fiscal</span><input name="nf" inputmode="numeric" placeholder="Número da NF da compra" required></label>
+      <label class="g-lgpd"><input type="checkbox" name="aceite" required> <span>Autorizo a Tork Tools a usar meus dados para registrar a garantia e para me enviar as ofertas do Club Tork.</span></label>
+      <button class="btn btn-primary" type="submit">Ativar meus benefícios</button>
+      <p class="g-erro" id="gErro" role="alert"></p>
+    </form>
+  </div>`;
+}
+function mascaraTel(v){v=v.replace(/\D/g,"").slice(0,11);
+  if(v.length>10) return v.replace(/(\d{2})(\d{5})(\d{0,4})/,"($1) $2-$3");
+  if(v.length>6) return v.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
+  if(v.length>2) return v.replace(/(\d{2})(\d{0,5})/,"($1) $2");
+  return v;}
+function ligarGarantia(p){
+  const f=document.getElementById("gForm"); if(!f) return;
+  f.telefone.addEventListener("input",()=>{f.telefone.value=mascaraTel(f.telefone.value)});
+  f.nf.addEventListener("input",()=>{f.nf.value=f.nf.value.replace(/[^\d.\-\s]/g,"").slice(0,60)});
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const err=document.getElementById("gErro"); err.textContent="";
+    f.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+    const d={nome:f.nome.value.trim(),email:f.email.value.trim(),telefone:f.telefone.value.replace(/\D/g,""),nf:f.nf.value.replace(/\D/g,"")};
+    const falhas=[];
+    if(d.nome.split(/\s+/).length<2) falhas.push(["nome","Informe nome e sobrenome."]);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) falhas.push(["email","E-mail inválido."]);
+    if(d.telefone.length<10) falhas.push(["telefone","Telefone com DDD, por favor."]);
+    if(d.nf.length<3) falhas.push(["nf","Informe o número da nota fiscal."]);
+    if(!f.aceite.checked) falhas.push(["aceite","Marque a autorização para continuar."]);
+    if(falhas.length){falhas.forEach(([n])=>f[n].classList.add("bad"));err.textContent=falhas[0][1];f[falhas[0][0]].focus();return;}
+    const btn=f.querySelector("button");btn.disabled=true;btn.textContent="Enviando...";
+    const reg={...d,produto:p.id,produtoNome:p.nome,mesesExtra:CONFIG_GARANTIA.mesesExtra,clubTork:true,
+      assistiuVideo:!!document.querySelector("#welcomeBox video")&&document.querySelector("#welcomeBox video").currentTime>0,
+      data:new Date().toISOString(),pagina:location.href};
+    try{
+      if(CONFIG_GARANTIA.webhook){
+        const r=await fetch(CONFIG_GARANTIA.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(reg)});
+        if(!r.ok) throw new Error("HTTP "+r.status);
+      }
+      try{const l=JSON.parse(localStorage.getItem("tork_garantia_cadastros")||"[]");l.push(reg);localStorage.setItem("tork_garantia_cadastros",JSON.stringify(l));localStorage.setItem(gKey(p),"1");}catch(_){}
+      track("garantia_cadastro",{sku:p.id});
+      document.getElementById("garantia").outerHTML=garantiaHTML(p);
+      document.getElementById("garantia").classList.add("pop");
+    }catch(x){
+      btn.disabled=false;btn.textContent="Ativar meus benefícios";
+      err.textContent="Não conseguimos enviar agora. Tente de novo em instantes.";
+    }
+  });
+}
+
+/* convite (pop-up) ao chegar pelo QR Code */
+function abrirConvite(){
+  if(!atual||!CONFIG_GARANTIA.popup||garantiaFeita(atual)) return;
+  try{if(sessionStorage.getItem("tork_convite_"+atual.id))return;sessionStorage.setItem("tork_convite_"+atual.id,"1");}catch(e){}
+  const m=CONFIG_GARANTIA.mesesExtra, txt=m===1?"1 mês":m+" meses";
+  const el=document.createElement("div");el.className="g-modal";el.id="gModal";
+  el.innerHTML=`<div class="g-box" role="dialog" aria-modal="true" aria-labelledby="gTit">
+    <button class="g-x" aria-label="Fechar" onclick="fecharConvite()">×</button>
+    <h2 id="gTit">Seu ${esc(atual.curto||atual.nome)} chegou!</h2>
+    <p>Cadastre seus dados, assista ao manual em vídeo e ganhe:</p>
+    <div class="g-pop-benef">
+      <div><b>+${txt}</b><small>de garantia no produto</small></div>
+      <div class="club"><b>♛ Club Tork</b><small>cupons e promoções exclusivas</small></div>
+    </div>
+    <button class="btn btn-primary" onclick="irParaGarantia()">Quero meus benefícios</button>
+    <button class="g-depois" onclick="fecharConvite()">Agora não, só ver o vídeo</button>
+  </div>`;
+  el.addEventListener("click",e=>{if(e.target===el)fecharConvite();});
+  document.body.appendChild(el);
+  document.getElementById("chatBalao")&&document.getElementById("chatBalao").classList.remove("show");
+  requestAnimationFrame(()=>el.classList.add("on"));
+  document.addEventListener("keydown",escConvite);
+  track("garantia_popup",{sku:atual.id});
+}
+function escConvite(e){if(e.key==="Escape")fecharConvite();}
+function fecharConvite(){const el=document.getElementById("gModal");if(!el)return;el.classList.remove("on");document.removeEventListener("keydown",escConvite);setTimeout(()=>el.remove(),250);}
+function irParaGarantia(){fecharConvite();const g=document.getElementById("garantia");if(!g)return;
+  g.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const n=document.querySelector("#gForm [name=nome]");n&&n.focus({preventScroll:true});},600);}
 
 /* apresentação completa do produto (aparece na página do QR) */
 function aboutHTML(p){
@@ -791,20 +1404,17 @@ function renderWhats(){
 /* cards */
 function cardHTML(p){
   const [k,v]=menor(p);
+  const n=Object.values(p.precos).filter(Boolean).length;
   return `<div class="card">
+    <div class="tarja">${p.video?(p.clipe?"▶ Vídeo do produto":"▶ Manual em vídeo"):`<span>Menor preço<span class="so-pc"> ${(({sh:"na",az:"na"})[k]||"no")} ${MKT[k].nome}</span></span>`}</div>
     <div class="thumb" onclick="openModal('${p.id}')">
       ${p.foto?`<img src="${p.foto}" alt="${p.nome}" loading="lazy">`:`<span class="emoji">${p.e}</span>`}
-      <span class="brand ${p.marca==='Vollekz'?'vk':''}">${p.marca==='Vollekz'?'VOLLEKZ':'MAIS VENDIDO'}</span>
-      ${p.video?'<span class="play">▶ vídeo</span>':(p.sku?"":'<span class="play">vídeo em breve</span>')}
     </div>
     <div class="card-body">
-      <span class="cat">${p.cat}</span>
-      <h3>${p.nome}</h3>
-      <div class="best"><div><small>menor preço agora</small><strong>${brl(v)}</strong></div><div class="where">no ${MKT[k].nome}</div></div>
-      <div class="actions">
-        <button class="btn btn-ghost" onclick="openModal('${p.id}')">Comparar</button>
-        <a class="btn btn-primary" href="${linkAnuncio(p,k)}" target="_blank" rel="noopener" onclick="track('clique_marketplace',{sku:'${p.id}',mkt:'${k}'})">Comprar</a>
-      </div>
+      <span class="cat">${p.marca==="Vollekz"?"Vollekz · ":""}${p.cat}</span>
+      <h3 onclick="openModal('${p.id}')">${p.nome}</h3>
+      <div class="preco"><strong>${brl(v)}</strong>${n>1?`<button class="comparar" onclick="openModal('${p.id}')">comparar ${n} lojas</button>`:""}</div>
+      <a class="btn btn-primary" href="${linkAnuncio(p,k)}" target="_blank" rel="noopener" onclick="track('clique_marketplace',{sku:'${p.id}',mkt:'${k}'})"><span>Comprar<span class="so-pc"> no ${MKT[k].nome}</span></span></a>
     </div></div>`;
 }
 
@@ -822,16 +1432,81 @@ function renderPost(){
 }
 
 /* 5. catálogo */
+/* ===== BARRA DE AVISOS (topo amarelo) — edite as mensagens aqui ===== */
+const AVISOS = [
+  {peq:"Comprou um Vollekz?", txt:"Manual em vídeo na caixa", selo:"QR CODE", link:"Ver produtos", href:"#produtos"},
+  {peq:"Canal no WhatsApp", txt:"Ofertas relâmpago primeiro", selo:"GRÁTIS", link:"Entrar no canal", href:"canal"},
+  {peq:"Mercado Livre · Shopee · Amazon · Magalu", txt:"Menor preço comparado", link:"Ver produtos", href:"#produtos"},
+  {peq:"Ficou com dúvida?", txt:"Pergunte ao Torkinho", selo:"IA", link:"Perguntar", href:"chat"}
+];
+let annI=0, annT=null;
+function annShow(i){
+  annI=(i+AVISOS.length)%AVISOS.length; const a=AVISOS[annI];
+  const rot=document.getElementById("annRot");
+  rot.innerHTML=`<div class="ann-msg"><small>${a.peq}</small><b>${a.txt}</b>${a.selo?`<span class="ann-selo">${a.selo}</span>`:""}</div><span class="ann-num">0${annI+1} / 0${AVISOS.length}</span>`;
+  const l=document.getElementById("annLink"); l.textContent=a.link+" ↗";
+  l.onclick=null; l.removeAttribute("target");
+  if(a.href==="chat"){l.href="#";l.onclick=e=>{e.preventDefault();toggleChat(true);};}
+  else if(a.href==="canal"){l.href=CONFIG.whatsappCanal||"#ofertas";if(CONFIG.whatsappCanal)l.target="_blank";}
+  else l.href=a.href;
+  clearTimeout(annT); annT=setTimeout(()=>annShow(annI+1),5000);
+}
+
+/* ===== POR DENTRO DA TORK — vídeos em assets/ ===== */
+const INSTITUCIONAL = [
+  {video:"assets/inst-5.mp4", capa:"assets/inst-5.jpg", dur:"0:19"},
+  {video:"assets/inst-1.mp4", capa:"assets/inst-1.jpg", dur:"1:06"},
+  {video:"assets/inst-2.mp4", capa:"assets/inst-2.jpg", dur:"0:46"},
+  {video:"assets/inst-3.mp4", capa:"assets/inst-3.jpg", dur:"1:13"},
+  {video:"assets/inst-4.mp4", capa:"assets/inst-4.jpg", dur:"0:33"}
+];
+function renderInst(){
+  document.getElementById("instGrid").innerHTML=INSTITUCIONAL.map((v,i)=>`
+    <div class="inst-card" data-i="${i}">
+      <video src="${v.video}" poster="${v.capa}" preload="none" playsinline></video>
+      <button class="inst-play" onclick="instPlay(${i})" aria-label="Assistir vídeo ${i+1}"><span>▶</span></button>
+      <span class="inst-dur">${v.dur}</span>
+    </div>`).join("");
+}
+function instScroll(d){const g=document.getElementById("instGrid"),c=g.querySelector(".inst-card");g.scrollBy({left:d*(c.offsetWidth+18),behavior:"smooth"});}
+function instPlay(i){
+  document.querySelectorAll(".inst-card").forEach((c,j)=>{const v=c.querySelector("video");
+    if(j===i){c.classList.add("on");v.controls=true;v.play();track("video_institucional",{i:i+1});}
+    else{v.pause();}});
+}
+
+/* ===== CATEGORIAS (círculo amarelo) — foto: produto de fundo branco ===== */
+const CATEGORIAS = [
+  {nome:"Ferramentas", foto:"data:image/webp;base64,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"},
+  {nome:"Construção e elétrica", foto:"data:image/webp;base64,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"},
+  {nome:"Jardim e piscina", foto:"data:image/webp;base64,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"},
+  {nome:"Cozinha profissional", foto:"data:image/webp;base64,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"},
+  {nome:"Pintura", foto:"assets/img-55d6a178c1.jpg"},
+  {nome:"Lavagem", foto:"assets/img-ffb7164577.jpg", cover:true}
+];
+function renderCats(){
+  document.getElementById("catRow").innerHTML=CATEGORIAS.filter(c=>PRODUTOS.some(p=>p.cat===c.nome)).map(c=>`
+    <button class="catg ${catAtual===c.nome?"on":""}" onclick="setCat('${c.nome}');document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'start'})">
+      <span class="cat-img ${c.cover?"cover":""}"><img src="${c.foto}" alt="" loading="lazy"></span>
+      <span class="cat-nome">${c.nome}&nbsp;<i>→</i></span>
+    </button>`).join("");
+}
+
 const cats=["Todos","Vollekz",...new Set(PRODUTOS.map(p=>p.cat))];
 let catAtual="Todos";
-function renderChips(){document.getElementById("chips").innerHTML=cats.map(c=>`<button class="chip ${c===catAtual?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");}
-function setCat(c){catAtual=c;renderChips();renderCatalog();}
+function renderChips(){renderCats();}
+const PASSO=()=>matchMedia("(max-width:600px)").matches?4:8;
+let limite=PASSO();
+function verMais(){limite+=PASSO();renderCatalog();}
+function setCat(c){catAtual=c;limite=PASSO();renderChips();renderCatalog();}
 function renderCatalog(){
   let l=PRODUTOS.filter(p=>p!==atual && (catAtual==="Todos"||p.cat===catAtual||(catAtual==="Vollekz"&&p.marca==="Vollekz")));
   const s=document.getElementById("sort").value;
   if(s==="asc") l.sort((a,b)=>menor(a)[1]-menor(b)[1]);
   if(s==="desc") l.sort((a,b)=>menor(b)[1]-menor(a)[1]);
-  document.getElementById("grid").innerHTML=l.map(cardHTML).join("");
+  document.getElementById("gridTitle").textContent=catAtual==="Todos"?"Vollekz e mais vendidos":catAtual;
+  document.getElementById("grid").innerHTML=l.slice(0,limite).map(cardHTML).join("");
+  const mb=document.getElementById("maisBtn"); mb.parentElement.style.display=l.length>limite?"":"none";
 }
 
 /* modal */
@@ -852,18 +1527,6 @@ function openModal(id){
 }
 function closeModal(){document.getElementById("modal").classList.remove("open");document.getElementById("mPlayer").innerHTML="";}
 
-/* 6. tutoriais */
-function renderTuts(){
-  document.getElementById("tutList").innerHTML=PRODUTOS.map((p,i)=>!p.video?"":`
-    <div class="tut-item" data-i="${i}" onclick="playTut(${i})"><div class="mini" style="overflow:hidden">${p.foto?`<img src="${p.foto}" alt="" style="width:100%;height:100%;object-fit:cover">`:p.e}</div>
-    <div><b>${p.curto||p.nome}</b><small style="${p.video?"color:var(--accent)":""}">${p.video?"▶ Manual em vídeo":"Vídeo em breve"}</small></div></div>`).join("");
-  playTut(0);
-}
-function playTut(i){
-  document.querySelectorAll(".tut-item").forEach(el=>el.classList.toggle("active",+el.dataset.i===i));
-  const tp=document.getElementById("tutPlayer"); tp.classList.toggle("vert",isVert(PRODUTOS[i])); tp.style.maxHeight=isVert(PRODUTOS[i])?"520px":""; tp.innerHTML=playerHTML(PRODUTOS[i],PRODUTOS[i].nome);
-}
-
 /* 7. lojas */
 function renderStores(){
   document.getElementById("stores").innerHTML=Object.entries(MKT).map(([k,m])=>
@@ -881,7 +1544,7 @@ function renderStores(){
    ===================================================================== */
 const CONFIG_AGENTE = {
   // URL do Chat Trigger do n8n (modo "Embedded Chat"). Vazio = modo guiado.
-  webhook: "", // versão de apresentação (GitHub Pages): modo guiado. Original: http://127.0.0.1:8787/chat
+  webhook: "", // preenchido pelo agente-ia.js com o endereço do Worker (Cloudflare)
   // Link do WhatsApp do SAC (ex.: https://wa.me/5511999999999)
   sacWhatsapp: "https://api.whatsapp.com/send/?phone=5512997550066&text&type=phone_number&app_absent=0",
   // Diferença mínima para avisar que outro canal está mais barato (0.10 = 10%)
@@ -891,7 +1554,7 @@ const CONFIG_AGENTE = {
 const msgs=document.getElementById("msgs");
 const AG={
   sid:(()=>{let s;try{s=localStorage.getItem("tork_chat_sid");if(!s){s="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("tork_chat_sid",s);}}catch(e){s="s"+Date.now();}return s;})(),
-  pref:(()=>{try{return localStorage.getItem("tork_mkt_pref")||""}catch(e){return ""}})(),
+  pref:"",
   produto:atual||null,
   ocupado:false
 };
@@ -916,16 +1579,23 @@ function sacHTML(){return CONFIG_AGENTE.sacWhatsapp?`<a href="${CONFIG_AGENTE.sa
 function registrarPergunta(q){track("pergunta_sem_resposta",{q,sku:pid(AG.produto)});}
 
 /* ---------- abrir / fechar ---------- */
-function toggleChat(f,auto){const c=document.getElementById("chat");const o=f??!c.classList.contains("open");c.classList.toggle("open",o);if(o){const b=document.getElementById("chatBalao");if(b)b.classList.remove("show");}
+function toggleChat(f,auto){const c=document.getElementById("chat");const o=f??!c.classList.contains("open");c.classList.toggle("open",o);document.body.classList.toggle("chat-aberto",o);if(o){const b=document.getElementById("chatBalao");if(b)b.classList.remove("show");}
   if(o){if(!auto)track("chat_aberto",{sku:atual&&atual.id});if(!msgs.children.length) inicio();if(!auto)setTimeout(()=>document.getElementById("chatIn").focus(),50);}}
 document.getElementById("chatStatus").textContent=CONFIG_AGENTE.webhook?"● online":"● online · respostas rápidas";
 
+function tkIntro(){
+  const d=document.createElement("div"); d.className="tk-intro";
+  d.innerHTML=`<img src="assets/torkinho.webp" alt="Torkinho, o mascote da Tork Tools"><div><b>Torkinho</b><span>Assistente da Tork Tools</span><small>Respondo na hora sobre uso, ficha técnica, preço e onde comprar.</small></div>`;
+  msgs.appendChild(d);
+}
 function inicio(){
   if(AG.produto){
-    addMsg(`Oi! Sou o assistente da Tork Tools e vou te ajudar com sua <b>${esc(AG.produto.nome)}</b>. Qual é a sua dúvida?`,"bot");
+    tkIntro();
+    addMsg(`Oi! Eu sou o <b>Torkinho</b>, o assistente da Tork Tools, e vou te ajudar com sua <b>${esc(AG.produto.nome)}</b>. Qual é a sua dúvida?`,"bot");
     menuProduto(AG.produto);
   }else{
-    addMsg("Oi! Sou o assistente da Tork Tools. Me conta: o que você vai fazer? Escolha abaixo ou escreva com suas palavras.","bot");
+    tkIntro();
+    addMsg("Oi! Eu sou o <b>Torkinho</b>, o assistente da Tork Tools. Me conta: o que você vai fazer? Escolha abaixo ou escreva com suas palavras.","bot");
     menuUso();
   }
 }
@@ -1023,7 +1693,7 @@ async function ondeComprar(p){
   const cs=ofertasDe(p); if(!cs.length){await bot("Ainda não tenho o preço desse produto nas lojas. "+sacHTML());return;}
   if(!AG.pref||(AG.pref!=="menor"&&!MK_ATIVOS.includes(AG.pref))){
     await bot("Onde você costuma comprar?");
-    addOpts([...MK_ATIVOS.map(k=>[MKT[k].nome,()=>{AG.pref=k;try{localStorage.setItem("tork_mkt_pref",k)}catch(e){};track("mkt_preferido",{mkt:k});ondeComprar(p);}]),
+    addOpts([...MK_ATIVOS.map(k=>[MKT[k].nome,()=>{AG.pref=k;track("mkt_preferido",{mkt:k});ondeComprar(p);}]),
              ["Tanto faz, quero o menor preço",()=>{AG.pref="menor";ondeComprar(p);}]]);
     return;
   }
@@ -1098,22 +1768,26 @@ document.getElementById("demoSel").innerHTML=`<option value="">— sem QR (pági
 /* ===== ENTRADA: slides (edite os textos aqui) ===== */
 const HERO_IMG = {serra:"assets/img-ada7e0d48f.jpg",drills:"assets/img-c29744f35c.jpg",linha:"assets/img-5515e88aef.jpg",pistola:"assets/img-55d6a178c1.jpg",dewalt:"assets/img-38d55f85b1.jpg",snow:"assets/img-ffb7164577.jpg"};
 const HERO_POS = {serra:"50% 62%",drills:"90% 50%",linha:"50% 58%",pistola:"50% 50%",dewalt:"50% 35%",snow:"50% 50%"};
+/* posição da foto no celular (moldura mais alta) */
+const HERO_POS_M = {serra:"50% 55%",drills:"62% 50%",linha:"50% 60%",pistola:"50% 45%",dewalt:"50% 30%",snow:"50% 12%"};
 const SLIDE_MS = 6500;
+/* Foto de fundo do topo (ex.: expedição da Tork). Coloque o arquivo em assets/ e o caminho aqui, ex.: "assets/expedicao.jpg". Vazio = fundo cinza claro. */
+const HERO_FUNDO = "assets/expedicao.jpg";
 function heroSlides(){
   const s=[];
   if(atual){
     const [k,v]=menor(atual);
     s.push({nav:"Sua compra",kicker:"QR Code lido · "+atual.marca,
       title:`Sua compra<br>chegou. <em>Bora usar?</em>`,
-      text:`${atual.curto||atual.nome}: manual em vídeo, passo a passo, preço nas lojas oficiais e suporte, tudo aqui.`,
-      cta:["▶ Ver o manual em vídeo","#manual"],cta2:["Tirar uma dúvida","javascript:toggleChat(true)"],
-      img:atual.heroImg||"",emo:atual.e,
-      f1:["▶","Manual em vídeo",atual.video?"pronto pra assistir":"em produção"],f2:["✓","Primeiro uso",atual.passos.length+" passos rápidos"]});
+      text:`${atual.curto||atual.nome}: ${atual.clipe?"vídeo do produto":"manual em vídeo, passo a passo"}, preço nas lojas oficiais e suporte, tudo aqui.`,
+      cta:[atual.clipe?"▶ Ver o vídeo":"▶ Ver o manual em vídeo","#manual"],cta2:["Tirar uma dúvida","javascript:toggleChat(true)"],
+      img:atual.heroImg||"",foto:atual.heroImg?"":atual.foto,emo:atual.e,
+      f1:["▶",atual.clipe?"Vídeo do produto":"Manual em vídeo","pronto pra assistir"],f2:atual.passos.length?["✓","Primeiro uso",atual.passos.length+" passos rápidos"]:["?","Dúvidas","o Torkinho responde"]});
   } else {
     s.push({nav:"Comece aqui",kicker:"Bem-vindo à Tork Tools",
       title:`Sua ferramenta<br>chegou. <em>Vem aprender.</em>`,
       text:"Escaneou o QR Code da caixa? Escolha seu produto e veja o manual em vídeo, o passo a passo e as dicas de uso.",
-      cta:["Ver tutoriais","#tutoriais"],cta2:["Ofertas relâmpago","#manual"],img:"serra",
+      cta:["Ver produtos","#produtos"],cta2:["Ofertas relâmpago","#manual"],img:"serra",
       f1:["▶","Manual em vídeo","de cada produto"],f2:["✓","Suporte de verdade","quando precisar"]});
   }
   s.push({nav:"Ofertas relâmpago",kicker:"Canal oficial no WhatsApp",
@@ -1124,7 +1798,7 @@ function heroSlides(){
   s.push({nav:"Vollekz",kicker:"Marca própria Tork Tools",
     title:`Vollekz.<br><em>Feita pra<br>quem resolve.</em>`,
     text:"Ferramentas desenvolvidas pela Tork, com garantia, peça de reposição e tutorial oficial de cada uma.",
-    cta:["Conhecer a linha","javascript:setCat('Vollekz');location.hash='produtos'"],cta2:["Ver tutoriais","#tutoriais"],img:"linha",
+    cta:["Conhecer a linha","javascript:setCat('Vollekz');location.hash='produtos'"],cta2:["Ver produtos","#produtos"],img:"linha",
     f1:["🛡","Garantia Vollekz","sem letra miúda"],f2:["▶","Tutorial oficial","de cada produto"]});
   const pm=[...DEMOS].sort((a,b)=>menor(a)[1]-menor(b)[1])[0], [pk,pv]=menor(pm);
   s.push({nav:"Menor preço",kicker:"Lojas oficiais",
@@ -1136,9 +1810,10 @@ function heroSlides(){
 }
 let heroI=0, heroT=null, SL=[];
 function renderHero(){
+  if(HERO_FUNDO){const h=document.getElementById("hero");h.classList.add("com-foto");h.style.setProperty("--hero-foto",`url("${HERO_FUNDO}")`);}
   SL=heroSlides();
   document.getElementById("slides").innerHTML=SL.map((s,i)=>{
-    const ph=HERO_IMG[s.img]?`<img src="${HERO_IMG[s.img]}" alt="" style="object-position:${HERO_POS[s.img]||"center"}">`:`<div class="emo">${s.emo||"🛠️"}</div>`;
+    const ph=(!HERO_IMG[s.img]&&s.foto)?`<img src="${s.foto}" alt="" class="ph-prod">`:HERO_IMG[s.img]?`<img src="${HERO_IMG[s.img]}" alt="" style="--pos:${HERO_POS[s.img]||"center"};--pos-m:${HERO_POS_M[s.img]||HERO_POS[s.img]||"center"}">`:`<div class="emo">${s.emo||"🛠️"}</div>`;
     const btn=(c,cls)=>`<a class="btn btn-xl ${cls}" href="${c[1]}" ${/^https?:/.test(c[1])?'target="_blank" rel="noopener"':""}>${c[0]}</a>`;
     return `<div class="slide ${i===0?"on":""}" role="group" aria-label="${i+1} de ${SL.length}">
       <div class="s-txt">
@@ -1151,11 +1826,9 @@ function renderHero(){
         <div class="s-shape"></div>
         <div class="s-photo">${ph}</div>
         <div class="float f1"><div class="dot">${s.f1[0]}</div><div><b>${s.f1[1]}</b><small>${s.f1[2]}</small></div></div>
-        <div class="float f2"><div class="dot">${s.f2[0]}</div><div><b>${s.f2[1]}</b><small>${s.f2[2]}</small></div></div>
       </div></div>`;}).join("");
   document.getElementById("heroDots").innerHTML=SL.map((s,i)=>`<button class="hn ${i===0?"on":""}" style="--dur:${SLIDE_MS}ms" onclick="heroShow(${i},true)"><span><b>0${i+1}</b>${s.nav}</span><i></i></button>`).join("");
   const t=["Manual em vídeo","Menor preço nas lojas oficiais","Ofertas relâmpago no WhatsApp","Suporte de verdade","Vollekz · a marca de quem resolve","Mercado Livre · Shopee · Amazon · Magalu"];
-  document.getElementById("tickerTxt").innerHTML=[...t,...t].map(x=>`<span>${x}</span>`).join("");
   const h=document.getElementById("hero");
   h.onmouseenter=()=>{h.classList.add("paused");clearTimeout(heroT);};
   h.onmouseleave=()=>{h.classList.remove("paused");heroShow(heroI);};
@@ -1172,8 +1845,11 @@ function heroShow(i){
 }
 function heroGo(d){heroShow(heroI+d);}
 
-renderHero();renderWelcome();renderWhats();renderPost();renderChips();renderCatalog();renderTuts();renderStores();
-setTimeout(()=>{const b=document.getElementById("chatBalao"); if(b&&!document.getElementById("chat").classList.contains("open")) b.classList.add("show");},600); // balão de boas-vindas
+annShow(0);renderInst();renderAchadinhos();renderHero();renderWelcome();renderWhats();renderPost();renderChips();renderCatalog();renderStores();
+setTimeout(()=>{const b=document.getElementById("chatBalao"); if(b&&!matchMedia("(max-width:600px)").matches&&!document.getElementById("chat").classList.contains("open")) b.classList.add("show");},600); // balão de boas-vindas
 </script>
+<script>setTimeout(abrirConvite,CONFIG_GARANTIA.popupAtraso);</script>
+<script src="base-produtos/vollekz-base.js"></script>
+<script src="agente-ia.js"></script>
 </body>
 </html>
